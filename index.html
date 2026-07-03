@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VALOIR - High-end premium luxury fashion brand. Experience minimal aesthetics, bespoke European craftsmanship, and organic fabrics.">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="VALOIR | Premium Luxury Fashion Brand">
+    <meta property="og:description" content="Discover curated minimal clothing collections designed with timeless aesthetic values.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200">
+    <meta property="og:url" content="index.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <title>VALOIR | Premium Luxury Fashion Brand</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Screen Loading Animation -->
+    <div id="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="header-container">
+            <!-- Mobile Hamburger -->
+            <button class="hamburger" aria-label="Toggle navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="index.html" class="logo">Valoir</a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <!-- Mega Menu -->
+                    <div class="mega-menu">
+                        <div>
+                            <h5 class="mega-title">Categories</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?category=women" class="mega-link">Womenswear</a></li>
+                                <li><a href="shop.html?category=men" class="mega-link">Menswear</a></li>
+                                <li><a href="shop.html?category=accessories" class="mega-link">Accessories</a></li>
+                                <li><a href="shop.html?category=footwear" class="mega-link">Footwear</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Collections</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?subcategory=season" class="mega-link">Season Collections</a></li>
+                                <li><a href="shop.html?subcategory=streetwear" class="mega-link">Streetwear</a></li>
+                                <li><a href="shop.html?subcategory=premium" class="mega-link">Premium Collection</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Brand Info</h5>
+                            <ul class="mega-list">
+                                <li><a href="about.html" class="mega-link">Our Story</a></li>
+                                <li><a href="about.html#timeline" class="mega-link">Timeline</a></li>
+                                <li><a href="contact.html" class="mega-link">Showrooms</a></li>
+                            </ul>
+                        </div>
+                        <div style="background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=300'); background-size: cover; background-position: center; min-height: 150px;">
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="collection.html" class="nav-link">Collections</a>
+                </div>
+                <div class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </div>
+                <div class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="header-actions">
+                <button class="action-btn" id="btn-search-open" aria-label="Search items">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <a href="wishlist.html" class="action-btn" aria-label="View wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="badge wishlist-badge">0</span>
+                </a>
+                <button class="action-btn" id="btn-cart-open" aria-label="Open Shopping Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay Popup -->
+    <div id="search-popup" class="search-popup">
+        <button id="search-close" class="search-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="search-form-container">
+            <h3 class="search-label">Search the Collection</h3>
+            <form id="search-form">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input-field" class="search-input" placeholder="Type keywords...">
+                    <button type="submit" class="search-submit-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 24px; height: 24px;">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar Drawer -->
+    <div id="cart-drawer-overlay" class="cart-drawer-overlay"></div>
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Cart</h3>
+            <button id="cart-drawer-close" class="cart-drawer-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-drawer-items" id="cart-drawer-items-list">
+            <!-- Populated via Javascript -->
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-drawer-subtotal">
+                <span>Subtotal</span>
+                <span id="cart-drawer-subtotal-val">$0.00</span>
+            </div>
+            <div class="cart-drawer-actions">
+                <a href="cart.html" class="btn-luxury-outline">View Entire Cart</a>
+                <a href="checkout.html" class="btn-luxury">Proceed To Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Dialog Modal -->
+    <div id="quickview-overlay" class="quickview-overlay">
+        <div class="quickview-modal">
+            <!-- Rendered Dynamically -->
+        </div>
+    </div>
+
+    <!-- Main Hero Slider -->
+    <main>
+        <section class="hero-slider">
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1920');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-subtitle">Summer / Autumn Edition</span>
+                    <h1 class="hero-title">Timeless Minimalist Silhouette</h1>
+                    <a href="shop.html" class="btn-luxury hero-btn">Explore Collection</a>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=1920');">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-subtitle">Editorial Editorial</span>
+                    <h1 class="hero-title">Architectural Menswear</h1>
+                    <a href="shop.html" class="btn-luxury hero-btn">Browse Shop</a>
+                </div>
+            </div>
+            <div class="hero-controls">
+                <button class="hero-ctrl-btn" id="hero-prev" aria-label="Previous Slide">
+                    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </button>
+                <button class="hero-ctrl-btn" id="hero-next" aria-label="Next Slide">
+                    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Featured Collections Grid -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">Aura Curated</span>
+                    <h2 class="section-title">The Seasonal Concepts</h2>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card large reveal">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=800" alt="Minimal Linen" class="category-card-img">
+                        <div class="category-card-overlay">
+                            <span class="category-card-subtitle">Womenswear</span>
+                            <h3 class="category-card-title">Pure Silk Bias Cut</h3>
+                            <a href="shop.html?category=women" class="category-card-link">Discover Now</a>
+                        </div>
+                    </div>
+                    <div class="category-card reveal">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=500" alt="Tailored Blazer" class="category-card-img">
+                        <div class="category-card-overlay">
+                            <span class="category-card-subtitle">Menswear</span>
+                            <h3 class="category-card-title">Soft Blazers</h3>
+                            <a href="shop.html?category=men" class="category-card-link">Shop Selection</a>
+                        </div>
+                    </div>
+                    <div class="category-card reveal">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=500" alt="Footwear Sneakers" class="category-card-img">
+                        <div class="category-card-overlay">
+                            <span class="category-card-subtitle">Leather Goods</span>
+                            <h3 class="category-card-title">Nappa Footwear</h3>
+                            <a href="shop.html?category=footwear" class="category-card-link">View Footwear</a>
+                        </div>
+                    </div>
+                    <div class="category-card reveal">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=500" alt="Crossbody Leather Bag" class="category-card-img">
+                        <div class="category-card-overlay">
+                            <span class="category-card-subtitle">Sartorial Accessories</span>
+                            <h3 class="category-card-title">Handcrafted Bags</h3>
+                            <a href="shop.html?category=accessories" class="category-card-link">Browse Accessories</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals Showcase Grid -->
+        <section class="section-padding" style="background-color: var(--background-alt);">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">Exquisite Arrivals</span>
+                    <h2 class="section-title">New Arrivals</h2>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="product-grid" id="new-arrivals-container">
+                    <!-- Populated via Javascript -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 4rem;" class="reveal">
+                    <a href="shop.html" class="btn-luxury-outline">Shop All New Pieces</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lookbook Section -->
+        <section class="section-padding lookbook-section">
+            <div class="container">
+                <div class="lookbook-container">
+                    <div class="lookbook-image-panel reveal">
+                        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=800" alt="Premium Lookbook Editorial" class="lookbook-img" loading="lazy">
+                        <div class="lookbook-badge">
+                            <span class="lookbook-badge-year">Vol. I</span>
+                            <span class="lookbook-badge-text">Lookbook</span>
+                        </div>
+                    </div>
+                    <div class="lookbook-content-panel reveal">
+                        <span class="section-subtitle">Editorial Concept</span>
+                        <h2>L'Horizon Minimaliste</h2>
+                        <p>Valoir was established to deliver refined structural garments devoid of unnecessary branding. We believe that true luxury lies in the architectural fit, organic fibers, and ethical local production pipelines.</p>
+                        <a href="collection.html" class="btn-luxury">Explore Lookbooks</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Sellers & Trending tab-slider section -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">Timeless Demand</span>
+                    <h2 class="section-title">Best Sellers</h2>
+                </div>
+                <div class="product-grid" id="best-sellers-container">
+                    <!-- Populated via Javascript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Slider -->
+        <section class="section-padding testimonials-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">Our Community</span>
+                    <h2 class="section-title">Client Appreciations</h2>
+                </div>
+                <div class="testimonial-slider-container reveal">
+                    <div class="testimonial-slide active">
+                        <div class="testimonial-stars">
+                            <!-- Star SVG -->
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        <p class="testimonial-text">"The linen trench coat is light, perfectly draped, and commands comments wherever I travel. Exceptional craftsmanship."</p>
+                        <span class="testimonial-author">Helen Vance</span>
+                        <span class="testimonial-author-title">Artistic Director, London</span>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        <p class="testimonial-text">"Minimal tailoring fits precisely as described. The fabric feels robust yet breathes perfectly. Highly recommend their linen shirts."</p>
+                        <span class="testimonial-author">Alexander Mercer</span>
+                        <span class="testimonial-author-title">Architect, Munich</span>
+                    </div>
+                </div>
+                <div class="testimonial-dots">
+                    <span class="testimonial-dot active" onclick="setTestimonialSlide(0)"></span>
+                    <span class="testimonial-dot" onclick="setTestimonialSlide(1)"></span>
+                </div>
+
+                <!-- Brand Logos Grid -->
+                <div class="brand-logos-container reveal">
+                    <div class="brand-logo-item">Vogue</div>
+                    <div class="brand-logo-item">GQ</div>
+                    <div class="brand-logo-item">Esquire</div>
+                    <div class="brand-logo-item">Hypebeast</div>
+                    <div class="brand-logo-item">Highsnobiety</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram Gallery -->
+        <section class="section-padding" style="padding-bottom: 0;">
+            <div class="container" style="max-width: 100%; padding: 0;">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">#ValoirStudio</span>
+                    <h2 class="section-title">Instagram Showcase</h2>
+                </div>
+                <div class="insta-grid">
+                    <div class="insta-item reveal">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=400" alt="Instagram Grid Image" class="insta-img" loading="lazy">
+                        <div class="insta-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </div>
+                    </div>
+                    <div class="insta-item reveal">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=400" alt="Instagram Grid Image" class="insta-img" loading="lazy">
+                        <div class="insta-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </div>
+                    </div>
+                    <div class="insta-item reveal">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=400" alt="Instagram Grid Image" class="insta-img" loading="lazy">
+                        <div class="insta-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </div>
+                    </div>
+                    <div class="insta-item reveal">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=400" alt="Instagram Grid Image" class="insta-img" loading="lazy">
+                        <div class="insta-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </div>
+                    </div>
+                    <div class="insta-item reveal">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=400" alt="Instagram Grid Image" class="insta-img" loading="lazy">
+                        <div class="insta-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </div>
+                    </div>
+                    <div class="insta-item reveal">
+                        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400" alt="Instagram Grid Image" class="insta-img" loading="lazy">
+                        <div class="insta-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Subscription -->
+        <section class="section-padding newsletter-section">
+            <div class="container">
+                <div class="newsletter-form-container reveal">
+                    <span class="section-subtitle">Newsletter</span>
+                    <h2 class="section-title" style="font-size: 2.2rem; font-family: 'Inter', sans-serif; font-weight: 300;">Subscribe to Valoir Editions</h2>
+                    <p style="margin-top: 1rem;">Receive exclusive notice of limited garment releases, private exhibitions, and editorial updates.</p>
+                    <form id="newsletter-form-instance" class="newsletter-form">
+                        <input type="email" placeholder="Your email address" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                    <div id="newsletter-msg" class="newsletter-message"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Support Chat & Back to top -->
+    <div class="floating-widgets">
+        <button id="btn-back-to-top" class="widget-btn" aria-label="Scroll to top" title="Back to Top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
+        <button id="btn-chat-toggle" class="widget-btn" aria-label="Open support chat" title="Customer Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+    </div>
+
+    <!-- Chat Popup Window -->
+    <div id="chat-popup-window" class="chat-popup-window">
+        <div class="chat-header">
+            <h4>Valoir Concierge</h4>
+            <button id="chat-close" class="chat-close" aria-label="Close Chat Window">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="chat-body" id="chat-body-area">
+            <div class="chat-msg received">
+                Good day. How may we assist you with our products or orders today?
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chat-input-field" class="chat-input" placeholder="Type a message...">
+            <button id="chat-send-btn" class="chat-send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; color: var(--white);"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <h3 class="logo footer-logo">Valoir</h3>
+                    <p class="footer-brand-desc">A premium luxury brand creating timeless, minimal pieces designed with meticulous European tailoring and organic fabrics. Built on slow-fashion philosophy.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link-btn" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Collections</h4>
+                    <div class="footer-links">
+                        <a href="shop.html?category=women" class="footer-link">Womenswear</a>
+                        <a href="shop.html?category=men" class="footer-link">Menswear</a>
+                        <a href="shop.html?category=accessories" class="footer-link">Accessories</a>
+                        <a href="shop.html?category=footwear" class="footer-link">Footwear</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Help</h4>
+                    <div class="footer-links">
+                        <a href="contact.html" class="footer-link">Contact Us</a>
+                        <a href="contact.html#faq" class="footer-link">FAQs</a>
+                        <a href="#" class="footer-link">Shipping & Delivery</a>
+                        <a href="#" class="footer-link">Returns & Refunds</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="about.html#timeline" class="footer-link">Timeline</a>
+                        <a href="#" class="footer-link">Sustainability</a>
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 VALOIR Studio. All Rights Reserved.</span>
+                <div class="footer-payment-icons">
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script>
+        // Hero Slider Action
+        let activeSlideIndex = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+        
+        document.getElementById('hero-next')?.addEventListener('click', () => {
+            activeSlideIndex = (activeSlideIndex + 1) % totalSlides;
+            showSlide(activeSlideIndex);
+        });
+        
+        document.getElementById('hero-prev')?.addEventListener('click', () => {
+            activeSlideIndex = (activeSlideIndex - 1 + totalSlides) % totalSlides;
+            showSlide(activeSlideIndex);
+        });
+        
+        // Auto rotate hero
+        setInterval(() => {
+            activeSlideIndex = (activeSlideIndex + 1) % totalSlides;
+            showSlide(activeSlideIndex);
+        }, 8000);
+
+        // Render Home page dynamic products
+        document.addEventListener('DOMContentLoaded', () => {
+            const arrivalsContainer = document.getElementById('new-arrivals-container');
+            const bestsellersContainer = document.getElementById('best-sellers-container');
+            
+            // Populating Arrivals (first 4 items)
+            if (arrivalsContainer && window.PRODUCTS) {
+                let html = '';
+                const newItems = PRODUCTS.filter(p => p.badgeType === 'new' || p.badgeType === 'sale').slice(0, 4);
+                const itemsToRender = newItems.length >= 4 ? newItems : PRODUCTS.slice(0, 4);
+                itemsToRender.forEach(p => {
+                    html += generateProductCardHTML(p);
+                });
+                arrivalsContainer.innerHTML = html;
+            }
+            
+            // Populating Bestsellers (remaining items or filtered by best)
+            if (bestsellersContainer && window.PRODUCTS) {
+                let html = '';
+                const bestItems = PRODUCTS.filter(p => p.badgeType === 'best' || p.badgeType === 'trending').slice(0, 4);
+                const itemsToRender = bestItems.length >= 4 ? bestItems : PRODUCTS.slice(4, 8);
+                itemsToRender.forEach(p => {
+                    html += generateProductCardHTML(p);
+                });
+                bestsellersContainer.innerHTML = html;
+            }
+        });
+
+        // Testimonial Slider logic
+        let activeTestimonial = 0;
+        const tSlides = document.querySelectorAll('.testimonial-slide');
+        const tDots = document.querySelectorAll('.testimonial-dot');
+
+        function setTestimonialSlide(index) {
+            tSlides.forEach(s => s.classList.remove('active'));
+            tDots.forEach(d => d.classList.remove('active'));
+            tSlides[index].classList.add('active');
+            tDots[index].classList.add('active');
+            activeTestimonial = index;
+        }
+    </script>
+</body>
+</html>

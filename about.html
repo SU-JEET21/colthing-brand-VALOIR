@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read about VALOIR's craftsmanship philosophy, European tailoring workshops, interactive history timeline, and sustainable slow-fashion manifesto.">
+    <title>Our Story & Craftsmanship | VALOIR</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        /* Editorial layout */
+        .editorial-intro-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            padding: 8rem 0 5rem 0;
+        }
+        .editorial-title {
+            font-size: 3.8rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        .editorial-img-container {
+            position: relative;
+        }
+        .editorial-img-container img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            box-shadow: var(--shadow-premium);
+        }
+        
+        /* Stats counters */
+        .stats-strip-section {
+            background-color: var(--background-beige);
+            padding: 5rem 0;
+            margin: 5rem 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 500;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--text-muted);
+        }
+        
+        /* Interactive Timeline */
+        .timeline-section {
+            padding: 5rem 0 8rem 0;
+        }
+        .timeline-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 4rem;
+        }
+        .timeline-year-btn {
+            background: none;
+            border: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            position: relative;
+            transition: var(--transition-fast);
+        }
+        .timeline-year-btn.active, .timeline-year-btn:hover {
+            color: var(--primary);
+        }
+        .timeline-year-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .timeline-year-btn.active::after {
+            transform: scaleX(1);
+        }
+        
+        .timeline-content-card {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            display: none;
+        }
+        .timeline-content-card.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-content-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        .timeline-content-desc {
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 992px) {
+            .editorial-intro-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                text-align: center;
+            }
+            .editorial-img-container {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem 2rem;
+            }
+            .timeline-navigation {
+                gap: 1.5rem;
+            }
+            .timeline-year-btn {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Screen Loading Animation -->
+    <div id="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="header-container">
+            <button class="hamburger" aria-label="Toggle navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="index.html" class="logo">Valoir</a>
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <!-- Mega Menu -->
+                    <div class="mega-menu">
+                        <div>
+                            <h5 class="mega-title">Categories</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?category=women" class="mega-link">Womenswear</a></li>
+                                <li><a href="shop.html?category=men" class="mega-link">Menswear</a></li>
+                                <li><a href="shop.html?category=accessories" class="mega-link">Accessories</a></li>
+                                <li><a href="shop.html?category=footwear" class="mega-link">Footwear</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Collections</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?subcategory=season" class="mega-link">Season Collections</a></li>
+                                <li><a href="shop.html?subcategory=streetwear" class="mega-link">Streetwear</a></li>
+                                <li><a href="shop.html?subcategory=premium" class="mega-link">Premium Collection</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Brand Info</h5>
+                            <ul class="mega-list">
+                                <li><a href="about.html" class="mega-link">Our Story</a></li>
+                                <li><a href="about.html#timeline" class="mega-link">Timeline</a></li>
+                                <li><a href="contact.html" class="mega-link">Showrooms</a></li>
+                            </ul>
+                        </div>
+                        <div style="background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=300'); background-size: cover; background-position: center; min-height: 150px;"></div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="collection.html" class="nav-link">Collections</a>
+                </div>
+                <div class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </div>
+                <div class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn" id="btn-search-open" aria-label="Search items">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <a href="wishlist.html" class="action-btn" aria-label="View wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="badge wishlist-badge">0</span>
+                </a>
+                <button class="action-btn" id="btn-cart-open" aria-label="Open Shopping Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay Popup -->
+    <div id="search-popup" class="search-popup">
+        <button id="search-close" class="search-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="search-form-container">
+            <h3 class="search-label">Search the Collection</h3>
+            <form id="search-form">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input-field" class="search-input" placeholder="Type keywords...">
+                    <button type="submit" class="search-submit-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar Drawer -->
+    <div id="cart-drawer-overlay" class="cart-drawer-overlay"></div>
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Cart</h3>
+            <button id="cart-drawer-close" class="cart-drawer-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-drawer-items" id="cart-drawer-items-list">
+            <!-- Populated via Javascript -->
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-drawer-subtotal">
+                <span>Subtotal</span>
+                <span id="cart-drawer-subtotal-val">$0.00</span>
+            </div>
+            <div class="cart-drawer-actions">
+                <a href="cart.html" class="btn-luxury-outline">View Entire Cart</a>
+                <a href="checkout.html" class="btn-luxury">Proceed To Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Dialog Modal -->
+    <div id="quickview-overlay" class="quickview-overlay">
+        <div class="quickview-modal">
+            <!-- Rendered Dynamically -->
+        </div>
+    </div>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-wrapper">
+        <div class="breadcrumb-container">
+            <span class="breadcrumb-item"><a href="index.html">Home</a></span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item active">About Us</span>
+        </div>
+    </div>
+
+    <!-- About Content -->
+    <main class="container">
+        
+        <!-- Editorial Section -->
+        <section class="editorial-intro-grid">
+            <div class="reveal">
+                <span class="section-subtitle">Sartorial Statement</span>
+                <h1 class="editorial-title">Slow Fashion. Timeless Posture.</h1>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">Valoir was conceived in Milan as a rebellion against transient fast-fashion cycles. We reject over-designed products, excessive logos, and cheap textiles.</p>
+                <p style="font-size: 1.1rem; line-height: 1.8;">Every garment is designed as a structural silhouette, focusing on fluid drape, neutral luxury tone-on-tone coordinates, and raw organic fabrics. Our workshops are located across Europe, working closely with heritage craftspeople to maintain small-batch, zero-waste tailoring standards.</p>
+            </div>
+            <div class="editorial-img-container reveal">
+                <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=800" alt="Craftsmanship workshop sewing wool coat" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Stats Counter Strip -->
+        <section class="stats-strip-section reveal">
+            <div class="stats-grid">
+                <div>
+                    <div class="stat-number" data-target="8">0</div>
+                    <span class="stat-label">Atelier Showrooms</span>
+                </div>
+                <div>
+                    <div class="stat-number" data-target="100">0%</div>
+                    <span class="stat-label">Organic Fabrics</span>
+                </div>
+                <div>
+                    <div class="stat-number" data-target="45">0</div>
+                    <span class="stat-label">Master Tailors</span>
+                </div>
+                <div>
+                    <div class="stat-number" data-target="24">0k+</div>
+                    <span class="stat-label">Clients Worldwide</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive History Timeline Section -->
+        <section id="timeline" class="timeline-section">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Historical Concept</span>
+                <h2 class="section-title">Timeline of Valoir</h2>
+            </div>
+            
+            <div class="timeline-navigation reveal">
+                <button class="timeline-year-btn active" onclick="setTimelineYear(2018, this)">2018</button>
+                <button class="timeline-year-btn" onclick="setTimelineYear(2020, this)">2020</button>
+                <button class="timeline-year-btn" onclick="setTimelineYear(2023, this)">2023</button>
+                <button class="timeline-year-btn" onclick="setTimelineYear(2026, this)">2026</button>
+            </div>
+
+            <div class="timeline-content-card active" id="timeline-card-2018">
+                <h3 class="timeline-content-title">Vol. I - The Inception</h3>
+                <p class="timeline-content-desc">Valoir was founded in Milan in a small private study. The initial collection, featuring just five minimal silk slips and wool trench coats, immediately drew notice from Vogue Italia for its architectural proportions and pure focus on neutral coordinates.</p>
+            </div>
+            
+            <div class="timeline-content-card" id="timeline-card-2020">
+                <h3 class="timeline-content-title">The Slow Fashion Manifesto</h3>
+                <p class="timeline-content-desc">In response to the global fashion supply concerns, we drafted the Slow Fashion Manifesto. Valoir committed to small-batch production pipelines, zero branding on structural outer shells, and transparent pricing structures, shifting production entirely to heritage European mills.</p>
+            </div>
+            
+            <div class="timeline-content-card" id="timeline-card-2023">
+                <h3 class="timeline-content-title">Organic Flax Sourcing</h3>
+                <p class="timeline-content-desc">We secured exclusive partnerships with organic flax farms in Belgium and mulberry silk specialists in Lake Como. This ensured that 100% of our seasonal linen and satin collections are biodegradable, toxic-free, and support regional agricultural heritage.</p>
+            </div>
+
+            <div class="timeline-content-card" id="timeline-card-2026">
+                <h3 class="timeline-content-title">The Paris Atelier & Global E-Store</h3>
+                <p class="timeline-content-desc">Opening of our flagship showroom in Place des Vosges, Paris. This coincided with the launch of our digital concierge web application, connecting refined structural fashion enthusiasts globally with bespoke small-batch tailors.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <h3 class="logo footer-logo">Valoir</h3>
+                    <p class="footer-brand-desc">A premium luxury brand creating timeless, minimal pieces designed with meticulous European tailoring and organic fabrics. Built on slow-fashion philosophy.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link-btn" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Collections</h4>
+                    <div class="footer-links">
+                        <a href="shop.html?category=women" class="footer-link">Womenswear</a>
+                        <a href="shop.html?category=men" class="footer-link">Menswear</a>
+                        <a href="shop.html?category=accessories" class="footer-link">Accessories</a>
+                        <a href="shop.html?category=footwear" class="footer-link">Footwear</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Help</h4>
+                    <div class="footer-links">
+                        <a href="contact.html" class="footer-link">Contact Us</a>
+                        <a href="contact.html#faq" class="footer-link">FAQs</a>
+                        <a href="#" class="footer-link">Shipping & Delivery</a>
+                        <a href="#" class="footer-link">Returns & Refunds</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="about.html#timeline" class="footer-link">Timeline</a>
+                        <a href="#" class="footer-link">Sustainability</a>
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 VALOIR Studio. All Rights Reserved.</span>
+                <div class="footer-payment-icons">
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    
+    <script>
+        // Interactive Timeline Selector
+        function setTimelineYear(year, buttonEl) {
+            document.querySelectorAll('.timeline-year-btn').forEach(btn => btn.classList.remove('active'));
+            buttonEl.classList.add('active');
+            
+            document.querySelectorAll('.timeline-content-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            const targetCard = document.getElementById(`timeline-card-${year}`);
+            if (targetCard) {
+                targetCard.classList.add('active');
+            }
+        }
+
+        // Scroll animated counters trigger logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const countElements = document.querySelectorAll('.stat-number');
+            let started = false;
+
+            const startCounters = () => {
+                countElements.forEach(el => {
+                    const target = parseInt(el.getAttribute('data-target'));
+                    const suffix = el.textContent.replace('0', ''); // Extract suffix like % or k+
+                    let count = 0;
+                    const duration = 2000; // ms
+                    const increment = target / (duration / 30);
+                    
+                    const updateCount = () => {
+                        count += increment;
+                        if (count < target) {
+                            el.textContent = Math.floor(count) + suffix;
+                            setTimeout(updateCount, 30);
+                        } else {
+                            el.textContent = target + suffix;
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            // Detect when stats strip comes into viewport
+            const statsSection = document.querySelector('.stats-strip-section');
+            window.addEventListener('scroll', () => {
+                if (!statsSection) return;
+                const top = statsSection.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (top < windowHeight - 100 && !started) {
+                    started = true;
+                    startCounters();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

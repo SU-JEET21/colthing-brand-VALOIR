@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse VALOIR luxury collections. Modern garments, European linen outerwear, Nappa footwear, and premium bias silk dresses.">
+    <title>Shop Collections | VALOIR</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3.5rem;
+            padding: 5rem 0;
+        }
+        /* Sidebar Filters */
+        .filter-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        .filter-block {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+        .filter-block:last-child {
+            border: none;
+        }
+        .filter-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+        }
+        .filter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .filter-list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+        .filter-list-item input[type="checkbox"] {
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        .filter-list-item:hover {
+            color: var(--primary);
+        }
+        
+        /* Range Slider */
+        .price-range-inputs {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        .price-input {
+            width: 100%;
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        
+        /* Color selection */
+        .color-filter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .color-filter-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            position: relative;
+        }
+        .color-filter-btn.active::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--primary);
+        }
+        
+        /* Shop Content Header */
+        .shop-content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.2rem;
+        }
+        .results-count {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .sort-select {
+            border: none;
+            background: transparent;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            padding: 0.5rem 0.2rem;
+        }
+        
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 5rem;
+        }
+        .page-num {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .page-num.active, .page-num:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        /* Active filters row */
+        .active-filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+        .active-filter-badge {
+            background-color: var(--background-alt);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .active-filter-badge button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+        }
+        .active-filter-badge button:hover {
+            color: var(--primary);
+        }
+        .active-filter-badge svg {
+            width: 12px;
+            height: 12px;
+        }
+        
+        @media (max-width: 992px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+            .filter-sidebar {
+                display: none; /* Collapses sidebar on mobile, toggled with class */
+            }
+            .filter-sidebar.active-mobile {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--background);
+                z-index: 2100;
+                padding: 6rem 2rem 2rem 2rem;
+                overflow-y: auto;
+            }
+            .filter-mobile-toggle-row {
+                display: flex;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+            .filter-mobile-toggle-btn {
+                flex: 1;
+                height: 48px;
+                border: 1px solid var(--border);
+                background-color: var(--white);
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                font-size: 0.8rem;
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Screen Loading Animation -->
+    <div id="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="header-container">
+            <button class="hamburger" aria-label="Toggle navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="index.html" class="logo">Valoir</a>
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <!-- Mega Menu -->
+                    <div class="mega-menu">
+                        <div>
+                            <h5 class="mega-title">Categories</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?category=women" class="mega-link">Womenswear</a></li>
+                                <li><a href="shop.html?category=men" class="mega-link">Menswear</a></li>
+                                <li><a href="shop.html?category=accessories" class="mega-link">Accessories</a></li>
+                                <li><a href="shop.html?category=footwear" class="mega-link">Footwear</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Collections</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?subcategory=season" class="mega-link">Season Collections</a></li>
+                                <li><a href="shop.html?subcategory=streetwear" class="mega-link">Streetwear</a></li>
+                                <li><a href="shop.html?subcategory=premium" class="mega-link">Premium Collection</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Brand Info</h5>
+                            <ul class="mega-list">
+                                <li><a href="about.html" class="mega-link">Our Story</a></li>
+                                <li><a href="about.html#timeline" class="mega-link">Timeline</a></li>
+                                <li><a href="contact.html" class="mega-link">Showrooms</a></li>
+                            </ul>
+                        </div>
+                        <div style="background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=300'); background-size: cover; background-position: center; min-height: 150px;"></div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="collection.html" class="nav-link">Collections</a>
+                </div>
+                <div class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </div>
+                <div class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn" id="btn-search-open" aria-label="Search items">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <a href="wishlist.html" class="action-btn" aria-label="View wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="badge wishlist-badge">0</span>
+                </a>
+                <button class="action-btn" id="btn-cart-open" aria-label="Open Shopping Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay Popup -->
+    <div id="search-popup" class="search-popup">
+        <button id="search-close" class="search-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="search-form-container">
+            <h3 class="search-label">Search the Collection</h3>
+            <form id="search-form">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input-field" class="search-input" placeholder="Type keywords...">
+                    <button type="submit" class="search-submit-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar Drawer -->
+    <div id="cart-drawer-overlay" class="cart-drawer-overlay"></div>
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Cart</h3>
+            <button id="cart-drawer-close" class="cart-drawer-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-drawer-items" id="cart-drawer-items-list">
+            <!-- Populated via Javascript -->
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-drawer-subtotal">
+                <span>Subtotal</span>
+                <span id="cart-drawer-subtotal-val">$0.00</span>
+            </div>
+            <div class="cart-drawer-actions">
+                <a href="cart.html" class="btn-luxury-outline">View Entire Cart</a>
+                <a href="checkout.html" class="btn-luxury">Proceed To Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Dialog Modal -->
+    <div id="quickview-overlay" class="quickview-overlay">
+        <div class="quickview-modal">
+            <!-- Rendered Dynamically -->
+        </div>
+    </div>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-wrapper">
+        <div class="breadcrumb-container">
+            <span class="breadcrumb-item"><a href="index.html">Home</a></span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item active">Shop</span>
+        </div>
+    </div>
+
+    <!-- Shop Layout Layout -->
+    <main class="container">
+        <!-- Mobile Filters Button -->
+        <div class="filter-mobile-toggle-row">
+            <button class="filter-mobile-toggle-btn" id="btn-mobile-filter-open">Filter</button>
+            <button class="filter-mobile-toggle-btn" id="btn-mobile-filter-close-sidebar" style="display: none;">Apply</button>
+        </div>
+
+        <div class="shop-layout">
+            <!-- Sidebar Filter Pane -->
+            <aside class="filter-sidebar" id="filter-sidebar">
+                <div class="filter-block">
+                    <h4 class="filter-title">Categories</h4>
+                    <div class="filter-list">
+                        <label class="filter-list-item">
+                            <input type="radio" name="category" value="all" checked onclick="setCategoryFilter('all')"> All Collections
+                        </label>
+                        <label class="filter-list-item">
+                            <input type="radio" name="category" value="women" onclick="setCategoryFilter('women')"> Women
+                        </label>
+                        <label class="filter-list-item">
+                            <input type="radio" name="category" value="men" onclick="setCategoryFilter('men')"> Men
+                        </label>
+                        <label class="filter-list-item">
+                            <input type="radio" name="category" value="accessories" onclick="setCategoryFilter('accessories')"> Accessories
+                        </label>
+                        <label class="filter-list-item">
+                            <input type="radio" name="category" value="footwear" onclick="setCategoryFilter('footwear')"> Footwear
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-block">
+                    <h4 class="filter-title">Collections</h4>
+                    <div class="filter-list">
+                        <label class="filter-list-item">
+                            <input type="radio" name="subcategory" value="all" checked onclick="setSubcategoryFilter('all')"> All Products
+                        </label>
+                        <label class="filter-list-item">
+                            <input type="radio" name="subcategory" value="season" onclick="setSubcategoryFilter('season')"> Season Collections
+                        </label>
+                        <label class="filter-list-item">
+                            <input type="radio" name="subcategory" value="streetwear" onclick="setSubcategoryFilter('streetwear')"> Streetwear
+                        </label>
+                        <label class="filter-list-item">
+                            <input type="radio" name="subcategory" value="premium" onclick="setSubcategoryFilter('premium')"> Premium Collection
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-block">
+                    <h4 class="filter-title">Price Range</h4>
+                    <div class="price-range-inputs">
+                        <input type="number" id="price-min-val" class="price-input" placeholder="Min" value="0" onchange="setPriceFilter()">
+                        <span style="color: var(--text-light);">&mdash;</span>
+                        <input type="number" id="price-max-val" class="price-input" placeholder="Max" value="500" onchange="setPriceFilter()">
+                    </div>
+                </div>
+
+                <div class="filter-block">
+                    <h4 class="filter-title">Color Palette</h4>
+                    <div class="color-filter-grid">
+                        <button class="color-filter-btn" style="background-color: #dfd5c6;" title="Beige" onclick="toggleColorFilter('Beige', this)"></button>
+                        <button class="color-filter-btn" style="background-color: #111111;" title="Noir/Black" onclick="toggleColorFilter('Black', this)"></button>
+                        <button class="color-filter-btn" style="background-color: #f5f5f5;" title="Off White" onclick="toggleColorFilter('White', this)"></button>
+                        <button class="color-filter-btn" style="background-color: #a4c1db;" title="Sky Blue" onclick="toggleColorFilter('Blue', this)"></button>
+                        <button class="color-filter-btn" style="background-color: #8c4f2b;" title="Cognac Brown" onclick="toggleColorFilter('Brown', this)"></button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Shop Display Area -->
+            <section class="shop-content-section">
+                <!-- Sorting & Metadata -->
+                <div class="shop-content-header">
+                    <div class="results-count">Showing <span id="results-count-val">0</span> luxury products</div>
+                    <div>
+                        <label for="sort-select" style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-light); margin-right: 0.5rem;">Sort:</label>
+                        <select id="sort-select" class="sort-select" onchange="setSortOrder(this.value)">
+                            <option value="featured">Featured Selection</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Active Filters Badges list -->
+                <div id="active-filters-row" class="active-filters-row">
+                    <!-- Javascript generated badges -->
+                </div>
+
+                <!-- Dynamic Products Grid -->
+                <div class="product-grid" id="shop-products-grid">
+                    <!-- Populated via Javascript -->
+                </div>
+
+                <!-- Pagination buttons list -->
+                <div class="pagination-container">
+                    <span class="page-num active">1</span>
+                    <span class="page-num">2</span>
+                    <span class="page-num">&raquo;</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Floating Support Chat & Back to top -->
+    <div class="floating-widgets">
+        <button id="btn-back-to-top" class="widget-btn" aria-label="Scroll to top" title="Back to Top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
+        <button id="btn-chat-toggle" class="widget-btn" aria-label="Open support chat" title="Customer Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+    </div>
+
+    <!-- Chat Popup Window -->
+    <div id="chat-popup-window" class="chat-popup-window">
+        <div class="chat-header">
+            <h4>Valoir Concierge</h4>
+            <button id="chat-close" class="chat-close" aria-label="Close Chat Window">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="chat-body" id="chat-body-area">
+            <div class="chat-msg received">
+                Good day. How may we assist you with our products or orders today?
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chat-input-field" class="chat-input" placeholder="Type a message...">
+            <button id="chat-send-btn" class="chat-send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; color: var(--white);"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <h3 class="logo footer-logo">Valoir</h3>
+                    <p class="footer-brand-desc">A premium luxury brand creating timeless, minimal pieces designed with meticulous European tailoring and organic fabrics. Built on slow-fashion philosophy.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link-btn" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Collections</h4>
+                    <div class="footer-links">
+                        <a href="shop.html?category=women" class="footer-link">Womenswear</a>
+                        <a href="shop.html?category=men" class="footer-link">Menswear</a>
+                        <a href="shop.html?category=accessories" class="footer-link">Accessories</a>
+                        <a href="shop.html?category=footwear" class="footer-link">Footwear</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Help</h4>
+                    <div class="footer-links">
+                        <a href="contact.html" class="footer-link">Contact Us</a>
+                        <a href="contact.html#faq" class="footer-link">FAQs</a>
+                        <a href="#" class="footer-link">Shipping & Delivery</a>
+                        <a href="#" class="footer-link">Returns & Refunds</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="about.html#timeline" class="footer-link">Timeline</a>
+                        <a href="#" class="footer-link">Sustainability</a>
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 VALOIR Studio. All Rights Reserved.</span>
+                <div class="footer-payment-icons">
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    
+    <script>
+        // Shop filtration values state
+        let currentFilters = {
+            category: 'all',
+            subcategory: 'all',
+            search: '',
+            minPrice: 0,
+            maxPrice: 500,
+            colors: [],
+            sort: 'featured'
+        };
+
+        // Initialize from URL query parameters
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('category')) {
+                currentFilters.category = params.get('category').toLowerCase();
+                // Set radio checked value
+                const radios = document.querySelectorAll('input[name="category"]');
+                radios.forEach(r => r.checked = (r.value === currentFilters.category));
+            }
+            if (params.has('subcategory')) {
+                currentFilters.subcategory = params.get('subcategory').toLowerCase();
+                const radios = document.querySelectorAll('input[name="subcategory"]');
+                radios.forEach(r => r.checked = (r.value === currentFilters.subcategory));
+            }
+            if (params.has('search')) {
+                currentFilters.search = params.get('search');
+            }
+            
+            // Toggle sidebar for mobile devices
+            const filterOpen = document.getElementById('btn-mobile-filter-open');
+            const filterClose = document.getElementById('btn-mobile-filter-close-sidebar');
+            const filterSidebar = document.getElementById('filter-sidebar');
+
+            if (filterOpen && filterSidebar && filterClose) {
+                filterOpen.addEventListener('click', () => {
+                    filterSidebar.classList.add('active-mobile');
+                    filterOpen.style.display = 'none';
+                    filterClose.style.display = 'block';
+                });
+
+                filterClose.addEventListener('click', () => {
+                    filterSidebar.classList.remove('active-mobile');
+                    filterOpen.style.display = 'block';
+                    filterClose.style.display = 'none';
+                    runShopFilters();
+                });
+            }
+
+            runShopFilters();
+        });
+
+        function setCategoryFilter(val) {
+            currentFilters.category = val;
+            runShopFilters();
+        }
+
+        function setSubcategoryFilter(val) {
+            currentFilters.subcategory = val;
+            runShopFilters();
+        }
+
+        function setPriceFilter() {
+            const minInput = document.getElementById('price-min-val');
+            const maxInput = document.getElementById('price-max-val');
+            currentFilters.minPrice = parseFloat(minInput.value) || 0;
+            currentFilters.maxPrice = parseFloat(maxInput.value) || 500;
+            runShopFilters();
+        }
+
+        function toggleColorFilter(colorVal, btnElement) {
+            btnElement.classList.toggle('active');
+            const idx = currentFilters.colors.indexOf(colorVal);
+            if (idx > -1) {
+                currentFilters.colors.splice(idx, 1);
+            } else {
+                currentFilters.colors.push(colorVal);
+            }
+            runShopFilters();
+        }
+
+        function setSortOrder(val) {
+            currentFilters.sort = val;
+            runShopFilters();
+        }
+
+        function clearSearchFilter() {
+            currentFilters.search = '';
+            runShopFilters();
+        }
+
+        // Apply state values to database queries
+        function runShopFilters() {
+            let results = filterProducts(
+                currentFilters.category,
+                currentFilters.subcategory,
+                currentFilters.search,
+                currentFilters.minPrice,
+                currentFilters.maxPrice,
+                currentFilters.sort
+            );
+
+            // Filter on colors locally if applied
+            if (currentFilters.colors.length > 0) {
+                results = results.filter(p => 
+                    p.colors.some(c => 
+                        currentFilters.colors.some(colorFilter => 
+                            c.name.toLowerCase().includes(colorFilter.toLowerCase())
+                        )
+                    )
+                );
+            }
+
+            renderShopProducts(results);
+            renderFilterBadges();
+            
+            // Re-highlight wishlisted buttons
+            if (window.highlightWishlistedCards) highlightWishlistedCards();
+        }
+
+        function renderShopProducts(products) {
+            const grid = document.getElementById('shop-products-grid');
+            const countLabel = document.getElementById('results-count-val');
+            if (!grid) return;
+            
+            countLabel.textContent = products.length;
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 6rem 0;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="width: 48px; height: 48px; color: var(--text-light); margin-bottom: 1.5rem; margin-left: auto; margin-right: auto;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <p>No products matching the applied luxury filter selections.</p>
+                        <button onclick="resetAllShopFilters()" class="btn-luxury-outline" style="margin-top: 1.5rem; padding: 0.8rem 1.8rem;">Reset Filters</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            products.forEach(p => {
+                html += generateProductCardHTML(p);
+            });
+            grid.innerHTML = html;
+            
+            // Trigger animation reveals
+            setTimeout(() => {
+                document.querySelectorAll('.product-card').forEach(c => c.classList.add('reveal-active'));
+            }, 100);
+        }
+
+        function renderFilterBadges() {
+            const row = document.getElementById('active-filters-row');
+            if (!row) return;
+            
+            let html = '';
+            if (currentFilters.category !== 'all') {
+                html += `<span class="active-filter-badge">Category: ${currentFilters.category} <button onclick="setCategoryToAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></span>`;
+            }
+            if (currentFilters.subcategory !== 'all') {
+                html += `<span class="active-filter-badge">Collection: ${currentFilters.subcategory} <button onclick="setSubcategoryToAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></span>`;
+            }
+            if (currentFilters.search) {
+                html += `<span class="active-filter-badge">Query: "${currentFilters.search}" <button onclick="clearSearchFilter()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></span>`;
+            }
+            
+            row.innerHTML = html;
+        }
+
+        function setCategoryToAll() {
+            document.querySelector('input[name="category"][value="all"]').click();
+        }
+
+        function setSubcategoryToAll() {
+            document.querySelector('input[name="subcategory"][value="all"]').click();
+        }
+
+        function resetAllShopFilters() {
+            currentFilters.category = 'all';
+            currentFilters.subcategory = 'all';
+            currentFilters.search = '';
+            currentFilters.minPrice = 0;
+            currentFilters.maxPrice = 500;
+            currentFilters.colors = [];
+            currentFilters.sort = 'featured';
+
+            document.getElementById('price-min-val').value = 0;
+            document.getElementById('price-max-val').value = 500;
+            document.getElementById('sort-select').value = 'featured';
+            document.querySelectorAll('.color-filter-btn').forEach(b => b.classList.remove('active'));
+            
+            const catRadio = document.querySelector('input[name="category"][value="all"]');
+            if (catRadio) catRadio.checked = true;
+            const subRadio = document.querySelector('input[name="subcategory"][value="all"]');
+            if (subRadio) subRadio.checked = true;
+            
+            runShopFilters();
+        }
+    </script>
+</body>
+</html>

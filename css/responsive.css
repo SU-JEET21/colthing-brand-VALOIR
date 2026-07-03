@@ -1,0 +1,237 @@
+/*
+ * VALOIR - Premium Luxury Fashion Brand Website
+ * Responsive Design (responsive.css)
+ */
+
+@media (max-width: 1440px) {
+    .header-container {
+        padding: 0 2.5rem;
+    }
+    .container {
+        padding: 0 2.5rem;
+    }
+}
+
+@media (max-width: 1200px) {
+    html {
+        font-size: 15px;
+    }
+    .mega-menu {
+        width: 700px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem 1.5rem;
+    }
+    .category-grid {
+        grid-template-rows: 300px 300px;
+    }
+    .lookbook-container {
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 992px) {
+    :root {
+        --header-height: 70px;
+        --header-height-shrink: 60px;
+    }
+    html {
+        font-size: 14px;
+    }
+    
+    /* Navigation layout changes */
+    .nav-menu {
+        display: none; /* Hide desktop nav menu */
+    }
+    .hamburger {
+        display: flex; /* Show Hamburger button */
+    }
+    
+    /* Mobile Menu Navigation Drawer overlay */
+    .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--background);
+        padding: 6rem 3rem 3rem 3rem;
+        z-index: 999;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 2rem;
+        overflow-y: auto;
+    }
+    .nav-item {
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-link {
+        font-size: 1.3rem;
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+        padding: 0.8rem 0;
+    }
+    .nav-link::after {
+        display: none;
+    }
+    
+    /* Mega menu for mobile */
+    .mega-menu {
+        position: static;
+        transform: none !important;
+        width: 100%;
+        padding: 1rem 0;
+        border: none;
+        opacity: 1;
+        visibility: visible;
+        display: none; /* Toggle via JS */
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        box-shadow: none;
+        margin-top: 0.5rem;
+        padding-left: 1rem;
+    }
+    .nav-item.active-mobile-submenu .mega-menu {
+        display: grid;
+    }
+    .mega-title {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    /* Elements */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .category-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 250px 250px 250px;
+    }
+    .category-card.large {
+        grid-row: span 1;
+        grid-column: span 2;
+    }
+    .lookbook-container {
+        flex-direction: column;
+        gap: 4rem;
+    }
+    .lookbook-image-panel {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .lookbook-badge {
+        width: 140px;
+        height: 140px;
+        padding: 1.5rem;
+        bottom: -20px;
+        right: -20px;
+    }
+    .lookbook-content-panel {
+        text-align: center;
+    }
+    .insta-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+    .footer-brand-col {
+        grid-column: span 2;
+        padding-right: 0;
+    }
+    .cart-drawer {
+        width: 100%;
+        right: -100%;
+    }
+    .quickview-modal {
+        grid-template-columns: 1fr;
+        width: 600px;
+        max-height: 85vh;
+    }
+    .quickview-gallery {
+        aspect-ratio: 16/9;
+    }
+    .quickview-details {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 5rem 0;
+    }
+    .section-title {
+        font-size: 2.2rem;
+    }
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    .hero-content {
+        left: 5%;
+        right: 5%;
+        max-width: 100%;
+    }
+    .search-form-container {
+        width: 80%;
+    }
+    .search-label {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-container {
+        padding: 0 1.5rem;
+    }
+    .container {
+        padding: 0 1.5rem;
+    }
+    .logo {
+        font-size: 1.6rem;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem 0;
+    }
+    .category-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 220px);
+    }
+    .category-card.large {
+        grid-column: span 1;
+    }
+    .insta-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    .footer-brand-col {
+        grid-column: span 1;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    .testimonial-text {
+        font-size: 1.3rem;
+    }
+    .testimonial-slider-container {
+        height: 380px;
+    }
+    .quickview-modal {
+        width: 100%;
+        max-height: 100vh;
+        margin: 0;
+    }
+}

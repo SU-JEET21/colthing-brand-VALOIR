@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View product specifications, sizes, reviews, and tailored fit details on the VALOIR luxury product page.">
+    <title>Product Details | VALOIR</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        .product-detail-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5rem;
+            padding: 5rem 0;
+        }
+        /* Product Gallery */
+        .gallery-container {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .gallery-thumbnails {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 80px;
+        }
+        .thumbnail-img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border: 1px solid transparent;
+            cursor: pointer;
+            background-color: var(--background-alt);
+        }
+        .thumbnail-img.active {
+            border-color: var(--primary);
+        }
+        .main-image-viewport {
+            flex: 1;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background-color: var(--background-alt);
+            position: relative;
+            cursor: zoom-in;
+        }
+        .main-image-viewport img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease-out;
+        }
+        
+        /* Product Details panel */
+        .detail-meta-header {
+            margin-bottom: 2rem;
+        }
+        .detail-title {
+            font-size: 2.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .detail-price {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--gold);
+        }
+        .rating-stars-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+        .detail-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+        .options-divider {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+        .option-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        .size-chart-link {
+            font-size: 0.75rem;
+            text-decoration: underline;
+            color: var(--text-light);
+        }
+        .action-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+        .action-row .qty-selector {
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            height: 52px;
+        }
+        .action-row .qty-btn {
+            width: 40px;
+            height: 52px;
+            font-size: 1.1rem;
+        }
+        .action-row .qty-val {
+            width: 40px;
+            font-size: 0.95rem;
+        }
+        .action-row .btn-luxury {
+            flex: 1;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-wishlist-btn {
+            width: 52px;
+            height: 52px;
+            border: 1px solid var(--border);
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .detail-wishlist-btn:hover {
+            border-color: var(--primary);
+            color: var(--gold);
+        }
+        .detail-wishlist-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+        
+        /* Specs and Description Accordions */
+        .details-accordions-group {
+            margin-top: 3.5rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        /* Reviews section */
+        .reviews-section-wrapper {
+            margin-top: 6rem;
+            border-top: 1px solid var(--border);
+            padding-top: 5rem;
+        }
+        .reviews-summary-bar {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+        .reviews-summary-score {
+            font-size: 4rem;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+            font-weight: 500;
+        }
+        .review-card {
+            border-bottom: 1px solid var(--border);
+            padding: 2.5rem 0;
+        }
+        .review-card:last-child {
+            border-bottom: none;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .review-username {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .review-date {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .review-comment {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        @media (max-width: 992px) {
+            .product-detail-layout {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .gallery-container {
+                flex-direction: column-reverse;
+            }
+            .gallery-thumbnails {
+                flex-direction: row;
+                width: 100%;
+            }
+            .thumbnail-img {
+                width: 70px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Screen Loading Animation -->
+    <div id="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="header-container">
+            <button class="hamburger" aria-label="Toggle navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="index.html" class="logo">Valoir</a>
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <!-- Mega Menu -->
+                    <div class="mega-menu">
+                        <div>
+                            <h5 class="mega-title">Categories</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?category=women" class="mega-link">Womenswear</a></li>
+                                <li><a href="shop.html?category=men" class="mega-link">Menswear</a></li>
+                                <li><a href="shop.html?category=accessories" class="mega-link">Accessories</a></li>
+                                <li><a href="shop.html?category=footwear" class="mega-link">Footwear</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Collections</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?subcategory=season" class="mega-link">Season Collections</a></li>
+                                <li><a href="shop.html?subcategory=streetwear" class="mega-link">Streetwear</a></li>
+                                <li><a href="shop.html?subcategory=premium" class="mega-link">Premium Collection</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Brand Info</h5>
+                            <ul class="mega-list">
+                                <li><a href="about.html" class="mega-link">Our Story</a></li>
+                                <li><a href="about.html#timeline" class="mega-link">Timeline</a></li>
+                                <li><a href="contact.html" class="mega-link">Showrooms</a></li>
+                            </ul>
+                        </div>
+                        <div style="background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=300'); background-size: cover; background-position: center; min-height: 150px;"></div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="collection.html" class="nav-link">Collections</a>
+                </div>
+                <div class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </div>
+                <div class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn" id="btn-search-open" aria-label="Search items">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <a href="wishlist.html" class="action-btn" aria-label="View wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="badge wishlist-badge">0</span>
+                </a>
+                <button class="action-btn" id="btn-cart-open" aria-label="Open Shopping Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay Popup -->
+    <div id="search-popup" class="search-popup">
+        <button id="search-close" class="search-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="search-form-container">
+            <h3 class="search-label">Search the Collection</h3>
+            <form id="search-form">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input-field" class="search-input" placeholder="Type keywords...">
+                    <button type="submit" class="search-submit-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar Drawer -->
+    <div id="cart-drawer-overlay" class="cart-drawer-overlay"></div>
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Cart</h3>
+            <button id="cart-drawer-close" class="cart-drawer-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-drawer-items" id="cart-drawer-items-list">
+            <!-- Populated via Javascript -->
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-drawer-subtotal">
+                <span>Subtotal</span>
+                <span id="cart-drawer-subtotal-val">$0.00</span>
+            </div>
+            <div class="cart-drawer-actions">
+                <a href="cart.html" class="btn-luxury-outline">View Entire Cart</a>
+                <a href="checkout.html" class="btn-luxury">Proceed To Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Dialog Modal -->
+    <div id="quickview-overlay" class="quickview-overlay">
+        <div class="quickview-modal">
+            <!-- Rendered Dynamically -->
+        </div>
+    </div>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-wrapper">
+        <div class="breadcrumb-container">
+            <span class="breadcrumb-item"><a href="index.html">Home</a></span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item"><a href="shop.html" id="breadcrumb-category-link">Shop</a></span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item active" id="breadcrumb-product-name">Product Detail</span>
+        </div>
+    </div>
+
+    <!-- Product Details Content -->
+    <main class="container">
+        <div class="product-detail-layout">
+            
+            <!-- Gallery Panel -->
+            <div class="gallery-container">
+                <div class="gallery-thumbnails" id="gallery-thumbs-list">
+                    <!-- Javascript generated thumbnails -->
+                </div>
+                <div class="main-image-viewport" id="main-gallery-viewport">
+                    <img src="" alt="" id="product-zoom-img">
+                </div>
+            </div>
+
+            <!-- Details Panel -->
+            <div class="details-text-container" id="product-details-content-target">
+                <!-- Javascript populated content -->
+            </div>
+        </div>
+
+        <!-- Related Products Grid -->
+        <section class="section-padding" style="border-top: 1px solid var(--border);">
+            <div class="section-header reveal reveal-active">
+                <span class="section-subtitle">Aura Curations</span>
+                <h2 class="section-title">Related Products</h2>
+            </div>
+            <div class="product-grid" id="related-products-target">
+                <!-- Populated via Javascript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Support Chat & Back to top -->
+    <div class="floating-widgets">
+        <button id="btn-back-to-top" class="widget-btn" aria-label="Scroll to top" title="Back to Top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </button>
+        <button id="btn-chat-toggle" class="widget-btn" aria-label="Open support chat" title="Customer Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+    </div>
+
+    <!-- Chat Popup Window -->
+    <div id="chat-popup-window" class="chat-popup-window">
+        <div class="chat-header">
+            <h4>Valoir Concierge</h4>
+            <button id="chat-close" class="chat-close" aria-label="Close Chat Window">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="chat-body" id="chat-body-area">
+            <div class="chat-msg received">
+                Good day. How may we assist you with our products or orders today?
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chat-input-field" class="chat-input" placeholder="Type a message...">
+            <button id="chat-send-btn" class="chat-send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; color: var(--white);"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <h3 class="logo footer-logo">Valoir</h3>
+                    <p class="footer-brand-desc">A premium luxury brand creating timeless, minimal pieces designed with meticulous European tailoring and organic fabrics. Built on slow-fashion philosophy.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link-btn" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Collections</h4>
+                    <div class="footer-links">
+                        <a href="shop.html?category=women" class="footer-link">Womenswear</a>
+                        <a href="shop.html?category=men" class="footer-link">Menswear</a>
+                        <a href="shop.html?category=accessories" class="footer-link">Accessories</a>
+                        <a href="shop.html?category=footwear" class="footer-link">Footwear</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Help</h4>
+                    <div class="footer-links">
+                        <a href="contact.html" class="footer-link">Contact Us</a>
+                        <a href="contact.html#faq" class="footer-link">FAQs</a>
+                        <a href="#" class="footer-link">Shipping & Delivery</a>
+                        <a href="#" class="footer-link">Returns & Refunds</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="about.html#timeline" class="footer-link">Timeline</a>
+                        <a href="#" class="footer-link">Sustainability</a>
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 VALOIR Studio. All Rights Reserved.</span>
+                <div class="footer-payment-icons">
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    
+    <script>
+        let currentDetailProduct = null;
+        let selectedQty = 1;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const pId = params.get('id') || 'p1'; // Fallback default to first product
+
+            currentDetailProduct = getProductById(pId);
+            if (!currentDetailProduct) {
+                // If product ID doesn't exist, fallback to first
+                currentDetailProduct = PRODUCTS[0];
+            }
+
+            renderProductDetails();
+            initGalleryZoom();
+            initRelatedProducts();
+        });
+
+        function renderProductDetails() {
+            const p = currentDetailProduct;
+            
+            // Breadcrumbs
+            document.getElementById('breadcrumb-category-link').href = `shop.html?category=${p.category.toLowerCase()}`;
+            document.getElementById('breadcrumb-category-link').textContent = p.category;
+            document.getElementById('breadcrumb-product-name').textContent = p.name;
+            
+            // Main Gallery Viewer
+            const mainImg = document.getElementById('product-zoom-img');
+            mainImg.src = p.images[0];
+            mainImg.alt = p.name;
+            
+            // Thumbnails List
+            const thumbsList = document.getElementById('gallery-thumbs-list');
+            let thumbsHTML = '';
+            p.images.forEach((imgSrc, idx) => {
+                thumbsHTML += `<img src="${imgSrc}" alt="${p.name}" class="thumbnail-img ${idx === 0 ? 'active' : ''}" onclick="selectProductThumbnail(this, '${imgSrc}')">`;
+            });
+            thumbsList.innerHTML = thumbsHTML;
+            
+            // Colors List
+            let colorsHTML = '';
+            p.colors.forEach((c, idx) => {
+                colorsHTML += `<div class="color-circle ${idx === 0 ? 'active' : ''}" style="background-color: ${c.hex}" data-color-name="${c.name}" onclick="selectDetailColor(this)"></div>`;
+            });
+            
+            // Sizes List
+            let sizesHTML = '';
+            p.sizes.forEach((s, idx) => {
+                sizesHTML += `<div class="size-box ${idx === 0 ? 'active' : ''}" data-size-val="${s}" onclick="selectDetailSize(this)"></div>`;
+            });
+            
+            // Specifications list
+            let specsHTML = '';
+            p.specifications.forEach(spec => {
+                specsHTML += `<li>&mdash; ${spec}</li>`;
+            });
+            
+            const targetContent = document.getElementById('product-details-content-target');
+            targetContent.innerHTML = `
+                <div class="detail-meta-header">
+                    <span class="product-category">${p.category}</span>
+                    <h1 class="detail-title">${p.name}</h1>
+                    <div class="detail-price">$${p.price.toFixed(2)}</div>
+                    <div class="rating-stars-row">
+                        <div class="testimonial-stars" style="margin-bottom: 0; color: var(--gold);">
+                            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: currentColor;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        <span style="color: var(--text-light); font-size: 0.8rem;">(${p.reviewsCount} verified reviews)</span>
+                    </div>
+                </div>
+                
+                <p class="detail-description">${p.description}</p>
+                
+                <div class="options-divider">
+                    <div class="option-header-row">
+                        <span class="option-label">Color: <span id="detail-selected-color-label" style="font-weight: 300; text-transform: none; color: var(--text-muted);">${p.colors[0].name}</span></span>
+                    </div>
+                    <div class="color-circles">
+                        ${colorsHTML}
+                    </div>
+                </div>
+                
+                <div class="options-divider">
+                    <div class="option-header-row">
+                        <span class="option-label">Size</span>
+                        <a href="#" class="size-chart-link" onclick="event.preventDefault(); alert('Size Guide: Standard European tailors fitting.');">Size Guide</a>
+                    </div>
+                    <div class="size-boxes">
+                        ${sizesHTML}
+                    </div>
+                </div>
+                
+                <div class="action-row">
+                    <div class="qty-selector">
+                        <button class="qty-btn" onclick="adjustDetailQty(-1)">-</button>
+                        <span class="qty-val" id="detail-qty-val">1</span>
+                        <button class="qty-btn" onclick="adjustDetailQty(1)">+</button>
+                    </div>
+                    <button class="btn-luxury" onclick="addDetailToCart()">Add To Cart</button>
+                    <button class="detail-wishlist-btn" onclick="toggleWishlist('${p.id}')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Accordions -->
+                <div class="details-accordions-group">
+                    <div class="accordion-item active" onclick="toggleAccordion(this)">
+                        <div class="accordion-header">
+                            <span class="accordion-title">Specifications</span>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content" style="max-height: 250px;">
+                            <div class="accordion-content-inner">
+                                <ul style="display: flex; flex-direction: column; gap: 0.6rem;">
+                                    ${specsHTML}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item" onclick="toggleAccordion(this)">
+                        <div class="accordion-header">
+                            <span class="accordion-title">Shipping & Returns</span>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner">
+                                <p style="margin-bottom: 0.8rem;">Complimentary standard shipping is offered on order values exceeding $250. Express global shipping options are calculated during checkout procedures.</p>
+                                <p>We maintain a 30-day premium return policy. Returns must retain their original tags and remain unused.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectProductThumbnail(el, imgSrc) {
+            document.querySelectorAll('.thumbnail-img').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('product-zoom-img').src = imgSrc;
+        }
+
+        function selectDetailColor(el) {
+            const parent = el.parentElement;
+            parent.querySelectorAll('.color-circle').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('detail-selected-color-label').textContent = el.getAttribute('data-color-name');
+        }
+
+        function selectDetailSize(el) {
+            const parent = el.parentElement;
+            parent.querySelectorAll('.size-box').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function adjustDetailQty(diff) {
+            const qtyLabel = document.getElementById('detail-qty-val');
+            let val = parseInt(qtyLabel.textContent) + diff;
+            if (val < 1) val = 1;
+            qtyLabel.textContent = val;
+            selectedQty = val;
+        }
+
+        function addDetailToCart() {
+            const activeColor = document.querySelector('.color-circles .color-circle.active');
+            const activeSize = document.querySelector('.size-boxes .size-box.active');
+            
+            const color = activeColor ? activeColor.getAttribute('data-color-name') : 'Default';
+            const size = activeSize ? activeSize.getAttribute('data-size-val') : 'M';
+            
+            if (window.addToCart) {
+                window.addToCart(currentDetailProduct.id, selectedQty, size, color);
+                if (window.openCartDrawer) window.openCartDrawer();
+            }
+        }
+
+        // Accordion Animation Toggler
+        function toggleAccordion(element) {
+            const content = element.querySelector('.accordion-content');
+            element.classList.toggle('active');
+            
+            if (element.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.style.maxHeight = '0px';
+            }
+        }
+
+        // Gallery Zoom interaction
+        function initGalleryZoom() {
+            const viewport = document.getElementById('main-gallery-viewport');
+            const img = document.getElementById('product-zoom-img');
+
+            if (viewport && img) {
+                viewport.addEventListener('mousemove', (e) => {
+                    const rect = e.target.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const xPercent = (x / rect.width) * 100;
+                    const yPercent = (y / rect.height) * 100;
+
+                    img.style.transformOrigin = `${xPercent}% ${yPercent}%`;
+                    img.style.transform = 'scale(1.8)';
+                });
+
+                viewport.addEventListener('mouseleave', () => {
+                    img.style.transform = 'scale(1)';
+                    img.style.transformOrigin = 'center center';
+                });
+            }
+        }
+
+        // Populating Related Items (same category)
+        function initRelatedProducts() {
+            const target = document.getElementById('related-products-target');
+            if (target && window.PRODUCTS && currentDetailProduct) {
+                const items = getRelatedProducts(currentDetailProduct.category, currentDetailProduct.id, 4);
+                let html = '';
+                items.forEach(product => {
+                    html += generateProductCardHTML(product);
+                });
+                target.innerHTML = html;
+                
+                setTimeout(() => {
+                    target.querySelectorAll('.product-card').forEach(c => c.classList.add('reveal-active'));
+                }, 200);
+            }
+        }
+    </script>
+</body>
+</html>

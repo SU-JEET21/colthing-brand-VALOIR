@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reach our customer care concierge team, find global showroom locations, or browse our FAQ support database.">
+    <title>Contact & Showrooms | VALOIR</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        .contact-layout-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 5rem;
+            padding: 5rem 0;
+        }
+        
+        /* Map Canvas Placeholder */
+        .map-placeholder-box {
+            width: 100%;
+            height: 400px;
+            background-color: var(--background-alt);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        .map-canvas-art {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.08;
+            background-image: radial-gradient(var(--primary) 1px, transparent 1px),
+                              linear-gradient(90deg, var(--primary) 1px, transparent 1px),
+                              linear-gradient(0deg, var(--primary) 1px, transparent 1px);
+            background-size: 20px 20px, 40px 40px, 40px 40px;
+        }
+        .map-marker-pin {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+        .map-marker-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        /* Business Details panel */
+        .biz-info-block {
+            margin-bottom: 2.5rem;
+        }
+        .biz-info-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--gold);
+        }
+        .biz-info-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+        
+        /* Contact Form */
+        .contact-card-form {
+            background-color: var(--background-alt);
+            padding: 3rem;
+            border: 1px solid var(--border);
+        }
+        .contact-group-row {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .contact-input {
+            border: 1px solid var(--border);
+            background-color: var(--white);
+            padding: 0.8rem 1.2rem;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition-fast);
+        }
+        .contact-input:focus {
+            border-color: var(--primary);
+        }
+        .contact-textarea {
+            height: 150px;
+            resize: none;
+        }
+        .contact-feedback-msg {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            min-height: 20px;
+        }
+        .contact-feedback-msg.success {
+            color: var(--success);
+        }
+        .contact-feedback-msg.error {
+            color: var(--error);
+        }
+        
+        /* FAQs Accordion Layout */
+        .faq-section-wrapper {
+            padding: 5rem 0 8rem 0;
+            border-top: 1px solid var(--border);
+        }
+        .faq-accordions-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 992px) {
+            .contact-layout-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Screen Loading Animation -->
+    <div id="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="header-container">
+            <button class="hamburger" aria-label="Toggle navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="index.html" class="logo">Valoir</a>
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </div>
+                <div class="nav-item">
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <!-- Mega Menu -->
+                    <div class="mega-menu">
+                        <div>
+                            <h5 class="mega-title">Categories</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?category=women" class="mega-link">Womenswear</a></li>
+                                <li><a href="shop.html?category=men" class="mega-link">Menswear</a></li>
+                                <li><a href="shop.html?category=accessories" class="mega-link">Accessories</a></li>
+                                <li><a href="shop.html?category=footwear" class="mega-link">Footwear</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Collections</h5>
+                            <ul class="mega-list">
+                                <li><a href="shop.html?subcategory=season" class="mega-link">Season Collections</a></li>
+                                <li><a href="shop.html?subcategory=streetwear" class="mega-link">Streetwear</a></li>
+                                <li><a href="shop.html?subcategory=premium" class="mega-link">Premium Collection</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="mega-title">Brand Info</h5>
+                            <ul class="mega-list">
+                                <li><a href="about.html" class="mega-link">Our Story</a></li>
+                                <li><a href="about.html#timeline" class="mega-link">Timeline</a></li>
+                                <li><a href="contact.html" class="mega-link">Showrooms</a></li>
+                            </ul>
+                        </div>
+                        <div style="background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=300'); background-size: cover; background-position: center; min-height: 150px;"></div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="collection.html" class="nav-link">Collections</a>
+                </div>
+                <div class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </div>
+                <div class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="action-btn" id="btn-search-open" aria-label="Search items">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <a href="wishlist.html" class="action-btn" aria-label="View wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="badge wishlist-badge">0</span>
+                </a>
+                <button class="action-btn" id="btn-cart-open" aria-label="Open Shopping Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay Popup -->
+    <div id="search-popup" class="search-popup">
+        <button id="search-close" class="search-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="search-form-container">
+            <h3 class="search-label">Search the Collection</h3>
+            <form id="search-form">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input-field" class="search-input" placeholder="Type keywords...">
+                    <button type="submit" class="search-submit-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar Drawer -->
+    <div id="cart-drawer-overlay" class="cart-drawer-overlay"></div>
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Cart</h3>
+            <button id="cart-drawer-close" class="cart-drawer-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-drawer-items" id="cart-drawer-items-list">
+            <!-- Populated via Javascript -->
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-drawer-subtotal">
+                <span>Subtotal</span>
+                <span id="cart-drawer-subtotal-val">$0.00</span>
+            </div>
+            <div class="cart-drawer-actions">
+                <a href="cart.html" class="btn-luxury-outline">View Entire Cart</a>
+                <a href="checkout.html" class="btn-luxury">Proceed To Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Dialog Modal -->
+    <div id="quickview-overlay" class="quickview-overlay">
+        <div class="quickview-modal">
+            <!-- Rendered Dynamically -->
+        </div>
+    </div>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-wrapper">
+        <div class="breadcrumb-container">
+            <span class="breadcrumb-item"><a href="index.html">Home</a></span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item active">Contact Us</span>
+        </div>
+    </div>
+
+    <!-- Map Canvas Block -->
+    <div class="container" style="margin-top: 5rem;">
+        <div class="map-placeholder-box reveal">
+            <div class="map-canvas-art"></div>
+            <div class="map-marker-pin">
+                <!-- Location Marker Pin Icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" style="width: 48px; height: 48px;">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <div class="map-marker-title">Place des Vosges, Paris</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form & Info Layout -->
+    <main class="container">
+        <div class="contact-layout-grid">
+            <!-- Details Column -->
+            <div class="reveal">
+                <span class="section-subtitle">Luxury Care</span>
+                <h2 style="font-size: 3rem; font-weight: 300; text-transform: uppercase; margin-bottom: 2.5rem;">Global Showrooms & Concierge</h2>
+                
+                <div class="biz-info-block">
+                    <h4 class="biz-info-title">Paris flagship</h4>
+                    <p class="biz-info-text">14 Place des Vosges, 75004 Paris, France<br>Tues &mdash; Sat: 10:00 &mdash; 19:00</p>
+                </div>
+                
+                <div class="biz-info-block">
+                    <h4 class="biz-info-title">Milan Atelier</h4>
+                    <p class="biz-info-text">Via della Spiga, 8, 20121 Milano MI, Italy<br>By appointment only.</p>
+                </div>
+
+                <div class="biz-info-block">
+                    <h4 class="biz-info-title">Customer Care Contacts</h4>
+                    <p class="biz-info-text">Telephone: +33 (0) 1 42 77 00 11<br>Email: concierge@valoirstudio.com</p>
+                </div>
+            </div>
+
+            <!-- Form Column -->
+            <div class="contact-card-form reveal">
+                <span class="section-subtitle">Electronic Dispatch</span>
+                <h3 style="font-size: 1.5rem; text-transform: uppercase; margin-bottom: 2rem; font-weight: 500;">Send a message</h3>
+                
+                <form id="contact-concierge-form">
+                    <div class="contact-group-row">
+                        <label for="contact-name" class="contact-label">Full Name</label>
+                        <input type="text" id="contact-name" class="contact-input" required>
+                    </div>
+                    <div class="contact-group-row">
+                        <label for="contact-email" class="contact-label">Email Address</label>
+                        <input type="email" id="contact-email" class="contact-input" required>
+                    </div>
+                    <div class="contact-group-row">
+                        <label for="contact-subj" class="contact-label">Subject</label>
+                        <input type="text" id="contact-subj" class="contact-input" required>
+                    </div>
+                    <div class="contact-group-row">
+                        <label for="contact-msg" class="contact-label">Message</label>
+                        <textarea id="contact-msg" class="contact-input contact-textarea" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-luxury" style="width: 100%; height: 50px;">Transmit Message</button>
+                </form>
+                <div id="contact-form-feedback" class="contact-feedback-msg"></div>
+            </div>
+        </div>
+
+        <!-- FAQs Accordions Section -->
+        <section class="faq-section-wrapper" id="faq">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Clarifications</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-accordions-container reveal">
+                <div class="accordion-item" onclick="toggleFaqAccordion(this)">
+                    <div class="accordion-header">
+                        <span class="accordion-title">Are garments true to size?</span>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            Our clothing is structured with architectural design, offering relaxed silhouettes. We recommend ordering your standard size. Refer to the size guide on product detail pages for explicit chest and shoulder lengths.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" onclick="toggleFaqAccordion(this)">
+                    <div class="accordion-header">
+                        <span class="accordion-title">Where do you source your fabrics?</span>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            We obtain organic flax linen from certified regional farms in Belgium, mulberry silk satin from Italian silk mills in Como, and virgin wool blends from historical manufacturers in Biella, Italy.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" onclick="toggleFaqAccordion(this)">
+                    <div class="accordion-header">
+                        <span class="accordion-title">How do you support sustainable slow-fashion?</span>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            We produce in highly restricted batches to minimize landfill textile wastes. All fabrics are organically grown, and production is entirely local, minimizing carbon footprints.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <h3 class="logo footer-logo">Valoir</h3>
+                    <p class="footer-brand-desc">A premium luxury brand creating timeless, minimal pieces designed with meticulous European tailoring and organic fabrics. Built on slow-fashion philosophy.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link-btn" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-link-btn" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Collections</h4>
+                    <div class="footer-links">
+                        <a href="shop.html?category=women" class="footer-link">Womenswear</a>
+                        <a href="shop.html?category=men" class="footer-link">Menswear</a>
+                        <a href="shop.html?category=accessories" class="footer-link">Accessories</a>
+                        <a href="shop.html?category=footwear" class="footer-link">Footwear</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Help</h4>
+                    <div class="footer-links">
+                        <a href="contact.html" class="footer-link">Contact Us</a>
+                        <a href="contact.html#faq" class="footer-link">FAQs</a>
+                        <a href="#" class="footer-link">Shipping & Delivery</a>
+                        <a href="#" class="footer-link">Returns & Refunds</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Company</h4>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="about.html#timeline" class="footer-link">Timeline</a>
+                        <a href="#" class="footer-link">Sustainability</a>
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 VALOIR Studio. All Rights Reserved.</span>
+                <div class="footer-payment-icons">
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                    <svg viewBox="0 0 32 20" width="32" height="20" style="color: rgba(255,255,255,0.4);"><rect width="32" height="20" rx="3" fill="currentColor"></rect></svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    
+    <script>
+        // Form transmission validation
+        const contactForm = document.getElementById('contact-concierge-form');
+        const feedback = document.getElementById('contact-form-feedback');
+
+        if (contactForm && feedback) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const emailInput = document.getElementById('contact-email');
+                const email = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!emailRegex.test(email)) {
+                    feedback.textContent = "Please enter a valid electronic mail address.";
+                    feedback.className = "contact-feedback-msg error";
+                    return;
+                }
+                
+                feedback.textContent = "Your dispatch has been transmitted to a concierge specialist.";
+                feedback.className = "contact-feedback-msg success";
+                contactForm.reset();
+                
+                setTimeout(() => {
+                    feedback.textContent = '';
+                }, 5000);
+            });
+        }
+
+        // Accordion functionality for FAQ
+        function toggleFaqAccordion(element) {
+            const content = element.querySelector('.accordion-content');
+            element.classList.toggle('active');
+            
+            if (element.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.style.maxHeight = '0px';
+            }
+        }
+    </script>
+</body>
+</html>
